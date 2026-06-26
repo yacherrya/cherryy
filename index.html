@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cherry — Bab 1: Rembulan di Atas Ranting Ceri</title>
+    <style>
+        /* --- DESIGN TOKENS & PALET WARNA (SOFT CHERRY) --- */
+        :root {
+            --bg-color: #FFFDFC;         /* Krem kemerahan sangat lembut */
+            --header-color: #6B2329;     /* Deep Burgundy untuk judul */
+            --accent-color: #D15B66;     /* Soft Cherry Red untuk tombol/aksen */
+            --text-color: #3D2E2F;       /* Charcoal Earth untuk teks cerita */
+            --accent-light: #FFF0F1;     /* Tint Rose lembut untuk hover/latar komponen */
+            --font-serif: 'Georgia', serif;
+            --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            transition: all 0.25s ease;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: var(--font-serif);
+            min-height: 100vh;
+            text-rendering: optimizeLegibility;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* --- SELECTION EFFECT --- */
+        ::selection {
+            background: var(--accent-light);
+            color: var(--header-color);
+        }
+
+        /* --- UTILITY FOR TOGGLE (PURE CSS MINIMALIST WORK) --- */
+        .toggle-input {
+            display: none;
+        }
+
+        /* --- NAVIGASI UTAMA (CHERRY TOP BAR) --- */
+        .cherry-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(255, 253, 252, 0.95);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            padding: 14px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid rgba(209, 91, 102, 0.08);
+        }
+
+        .nav-left, .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .logo-text {
+            font-family: var(--font-serif);
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--header-color);
+            letter-spacing: -0.02em;
+            text-decoration: none;
+        }
+
+        .nav-btn {
+            background: none;
+            border: none;
+            color: var(--accent-color);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px;
+            border-radius: 50%;
+            text-decoration: none;
+        }
+
+        .nav-btn:hover {
+            background-color: var(--accent-light);
+            color: var(--header-color);
+        }
+
+        .nav-btn svg {
+            width: 22px;
+            height: 22px;
+            fill: currentColor;
+        }
+
+        .progress-indicator {
+            font-family: var(--font-sans);
+            font-size: 0.8rem;
+            color: var(--accent-color);
+            font-weight: 600;
+            letter-spacing: 0.08em;
+        }
+
+        /* --- FONT CONTROL DRAWER (PENGATURAN TEKS) --- */
+        .drawer {
+            position: fixed;
+            top: 58px;
+            left: 0;
+            width: 100%;
+            background-color: var(--bg-color);
+            border-bottom: 1px solid rgba(209, 91, 102, 0.1);
+            max-height: 0;
+            overflow: hidden;
+            z-index: 999;
+        }
+
+        /* Logika Buka/Tutup Drawer Tanpa JS */
+        #settings-toggle:checked ~ .drawer {
+            max-height: 80px;
+        }
+
+        .drawer-content {
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+        }
+
+        .drawer-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .drawer-label {
+            font-family: var(--font-sans);
+            font-size: 0.75rem;
+            color: var(--text-color);
+            opacity: 0.6;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .control-btn {
+            background-color: var(--accent-light);
+            border: 1px solid rgba(209, 91, 102, 0.15);
+            color: var(--header-color);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-family: var(--font-sans);
+            font-size: 0.8rem;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .control-btn:hover {
+            background-color: var(--accent-color);
+            color: #FFFFFF;
+        }
+
+        /* --- KANVAS MEMBACA (READING CONTAINER) --- */
+        .reading-container {
+            max-width: 650px;
+            margin: 0 auto;
+            padding: 120px 24px 100px 24px;
+        }
+
+        /* --- HIERARKI JUDUL & METADATA --- */
+        .story-header {
+            margin-bottom: 48px;
+            text-align: left;
+        }
+
+        .story-meta {
+            font-family: var(--font-sans);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--accent-color);
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .story-title {
+            font-family: var(--font-serif);
+            font-size: 2.2rem;
+            color: var(--header-color);
+            line-height: 1.2;
+            font-weight: 400;
+            margin-bottom: 8px;
+        }
+
+        .story-author {
+            font-family: var(--font-sans);
+            font-style: italic;
+            font-size: 0.9rem;
+            color: var(--text-color);
+            opacity: 0.6;
+        }
+
+        /* --- PARAGRAF & FILOSOFI IMMERSIVE --- */
+        .story-content p {
+            font-size: 1.15rem;
+            line-height: 1.65;
+            margin-bottom: 28px;
+            text-align: justify;
+            position: relative;
+            padding-right: 36px; /* Memberi ruang manis untuk ikon komentar di kanan */
+        }
+
+        /* Gaya Drop Cap (Huruf Pertama Besar) di Paragraf Pertama */
+        .story-content p:first-of-type::first-letter {
+            font-size: 3.5rem;
+            float: left;
+            margin-top: 4px;
+            margin-right: 10px;
+            line-height: 0.85;
+            color: var(--header-color);
+            font-family: var(--font-serif);
+        }
+
+        /* --- INTERAKSI UX: KOMENTAR PER PARAGRAF (INLINE) --- */
+        .inline-comment-trigger {
+            position: absolute;
+            right: 0;
+            top: 4px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 26px;
+            height: 26px;
+            color: var(--accent-color);
+            opacity: 0.2; /* Sangat samar agar tidak mendistraksi saat membaca */
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        /* Muncul anggun saat paragraf di-hover atau disentuh */
+        .story-content p:hover .inline-comment-trigger {
+            opacity: 1;
+            transform: scale(1.05);
+        }
+
+        .inline-comment-trigger svg {
+            width: 16px;
+            height: 16px;
+            fill: currentColor;
+        }
+
+        .comment-badge {
+            font-family: var(--font-sans);
+            font-size: 0.6rem;
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            background-color: var(--header-color);
+            color: #FFFFFF;
+            border-radius: 50%;
+            width: 14px;
+            height: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        /* --- PEMBATAS BAB ELEGAN --- */
+        .chapter-divider {
+            text-align: center;
+            margin: 44px 0;
+            color: var(--accent-color);
+            opacity: 0.3;
+            letter-spacing: 0.6em;
+            font-size: 1.2rem;
+        }
+
+        /* --- RESPONSIVITAS MOBILE (MEDIA QUERIES) --- */
+        @media (max-width: 480px) {
+            .cherry-nav {
+                padding: 12px 16px;
+            }
+            .logo-text {
+                font-size: 1.15rem;
+            }
+            .reading-container {
+                padding: 95px 18px 60px 18px;
+            }
+            .story-title {
+                font-size: 1.75rem;
+            }
+            .story-content p {
+                font-size: 1.08rem;
+                line-height: 1.6;
+                margin-bottom: 24px;
+                text-align: left; /* Alur membaca lebih natural di layar super kecil */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Input driver kontrol drawer berbasis CSS -->
+    <input type="checkbox" id="settings-toggle" class="toggle-input">
+
+    <!-- Top Navigation Bar -->
+    <nav class="cherry-nav">
+        <div class="nav-left">
+            <a href="#" class="nav-btn" aria-label="Kembali ke Beranda">
+                <svg viewBox="0 0 24 24">
+                    <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+                </svg>
+            </a>
+            <a href="#" class="logo-text">Cherry</a>
+        </div>
+        
+        <div class="progress-indicator">
+            <span>BAB 1 • 15%</span>
+        </div>
+
+        <div class="nav-right">
+            <!-- Tombol Pengaturan Teks (AA) -->
+            <label for="settings-toggle" class="nav-btn" aria-label="Pengaturan tampilan membaca">
+                <svg viewBox="0 0 24 24">
+                    <path d="M9.93 13.5h4.14L12 7.98zM12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm.12 16.25c-.24 0-.44-.1-.58-.28l-1.07-2.72H9.41l-.66 1.89c-.11.33-.4.56-.76.56-.54 0-.91-.51-.73-1.02l2.99-8.15c.16-.43.57-.72 1.03-.72h1.44c.46 0 .87.29 1.03.72l2.99 8.15c.18.51-.19 1.02-.73 1.02-.36 0-.65-.23-.76-.56l-.66-1.89h-2.11l-1.07 2.72c-.14.18-.34.28-.58.28z"/>
+                </svg>
+            </label>
+        </div>
+    </nav>
+
+    <!-- Collapsible Text Control Drawer -->
+    <div class="drawer">
+        <div class="drawer-content">
+            <div class="drawer-group">
+                <span class="drawer-label">Ukuran</span>
+                <button class="control-btn" onclick="alert('Fitur Demo: Mengecilkan Font')">A -</button>
+                <button class="control-btn" onclick="alert('Fitur Demo: Memperbesar Font')">A +</button>
+            </div>
+            <div class="drawer-group">
+                <span class="drawer-label">Font</span>
+                <button class="control-btn" style="font-family: var(--font-serif);">Serif</button>
+                <button class="control-btn" style="font-family: var(--font-sans);">Sans</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content (Area Membaca) -->
+    <main class="reading-container">
+        <header class="story-header">
+            <div class="story-meta">Antologi Ranum • Bagian Pertama</div>
+            <h1 class="story-title">Bab 1: Rembulan di Atas Ranting Ceri</h1>
+            <div class="story-author">Oleh Kirana Anastasia</div>
+        </header>
+
+        <section class="story-content">
+            <p>
+                Kabut pagi itu menggantung sangat rendah di ujung lembah, membawa aroma ranum buah ceri liar yang luruh menyentuh tanah basah. Itu adalah jenis transisi musim yang tenang. Jenis perubahan yang tidak akan disadari oleh siapa pun, kecuali bagi mereka yang benar-benar menatap dunia dengan mata penuh perhatian. Aris berdiri diam di sudut beranda kayu, jemarinya melingkar hangat pada cangkir porselen yang mulai mendingin.
+                <a href="#komentar" class="inline-comment-trigger" title="Lihat diskusi paragraf">
+                    <svg viewBox="0 0 24 24"><path d="M21.99 4c0-1.1-.89-2-1.99-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h14l4 4-.01-18z"/></svg>
+                    <span class="comment-badge">3</span>
+                </a>
+            </p>
+
+            <p>
+                Ia telah menghabiskan waktu bertahun-tahun untuk menunggu sebuah pertanda besar yang tak kunjung tiba. Ia sempat lupa, bahwa beberapa kisah terbaik di dunia tidak pernah mengumumkan klimaksnya dengan gemuruh petir atau badai. Sebaliknya, mereka meluncur perlahan dalam perubahan gradasi cahaya antara fajar dan terbitnya matahari, atau dalam gesekan lembut lembar halaman buku yang dibalik di dalam ruangan yang sunyi.
+                <a href="#komentar" class="inline-comment-trigger" title="Lihat diskusi paragraf">
+                    <svg viewBox="0 0 24 24"><path d="M21.99 4c0-1.1-.89-2-1.99-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h14l4 4-.01-18z"/></svg>
+                    <span class="comment-badge">14</span>
+                </a>
+            </p>
+
+            <div class="chapter-divider">❖   ❖   ❖</div>
+
+            <p>
+                Langkah kaki terdengar dari arah belakang, pelan dan teratur. Seruni tidak langsung menyapa atau memecah keheningan. Perempuan itu hanya ikut menyandarkan kedua lengannya pada pagar pembatas kayu, melemparkan pandangan lurus menuju liukan perak aliran sungai di bawah sana. Dunia saat itu terasa seperti sebuah buku yang baru saja selesai dicetak—bersih, presisi, dan menunggu untuk dihidupkan kembali oleh warna-warna cakrawala.
+                <a href="#komentar" class="inline-comment-trigger" title="Lihat diskusi paragraf">
+                    <svg viewBox="0 0 24 24"><path d="M21.99 4c0-1.1-.89-2-1.99-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h14l4 4-.01-18z"/></svg>
+                </a>
+            </p>
+
+            <p>
+                "Kita harus berangkat sebelum matahari tepat di atas kepala," ucap Seruni pelan. Suaranya tidak membawa kesedihan mendalam yang sempat Aris khawatirkan semalam. Nada bicaranya terdengar taktis, rapi, dan tuntas. Persis seperti momen ketika kamu menutup sebuah buku bagus yang selesai kamu baca dengan perasaan damai.
+                <a href="#komentar" class="inline-comment-trigger" title="Lihat diskusi paragraf">
+                    <svg viewBox="0 0 24 24"><path d="M21.99 4c0-1.1-.89-2-1.99-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h14l4 4-.01-18z"/></svg>
+                    <span class="comment-badge">9</span>
+                </a>
+            </p>
+        </section>
+    </main>
+
+</body>
+</html>
